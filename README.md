@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio Website
+
+A modern, responsive portfolio website built with Next.js, TypeScript, and Tailwind CSS.
+
+## Features
+
+- **Modern Design**: Clean, professional layout with smooth animations
+- **Responsive**: Fully responsive design that works on all devices
+- **Static Export**: Configured for static site generation and deployment
+- **TypeScript**: Full TypeScript support for better development experience
+- **Tailwind CSS**: Utility-first CSS framework for rapid styling
+- **SEO Optimized**: Proper meta tags and semantic HTML structure
+
+## Sections
+
+- **Hero**: Introduction and call-to-action
+- **About**: Personal information and experience highlights
+- **Projects**: Showcase of featured projects with technologies used
+- **Skills**: Technical skills organized by category with progress indicators
+- **Contact**: Contact form and social media links
+- **Footer**: Additional links and copyright information
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd portifolio
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+### Building for Production
 
-To learn more about Next.js, take a look at the following resources:
+To create a static export of the site:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The static files will be generated in the `out` directory and can be deployed to any static hosting service.
 
-## Deploy on Vercel
+## Customization
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Personal Information
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Update the following files with your personal information:
+
+- `src/components/Hero.tsx` - Update name and title
+- `src/components/About.tsx` - Update bio and experience
+- `src/components/Projects.tsx` - Add your projects
+- `src/components/Skills.tsx` - Update skills and proficiency levels
+- `src/components/Contact.tsx` - Update contact information
+- `src/components/Footer.tsx` - Update social media links
+
+### Styling
+
+The project uses Tailwind CSS for styling. You can customize the design by:
+
+- Modifying color schemes in the component files
+- Adding custom CSS in `src/app/globals.css`
+- Updating the Tailwind configuration in `tailwind.config.js`
+
+### Adding New Sections
+
+To add new sections to your portfolio:
+
+1. Create a new component in `src/components/`
+2. Import and add it to `src/app/page.tsx`
+3. Update the navigation in `src/components/Header.tsx`
+
+## Deployment
+
+This project is configured for static export and can be deployed to:
+
+- **Vercel**: Connect your GitHub repository for automatic deployments
+- **Netlify**: Drag and drop the `out` folder or connect your repository
+- **GitHub Pages**: Upload the contents of the `out` folder
+- **Any static hosting service**: Upload the `out` folder contents
+
+## Technologies Used
+
+- **Next.js 15**: React framework with App Router
+- **TypeScript**: Type-safe JavaScript
+- **Tailwind CSS**: Utility-first CSS framework
+- **React 19**: Latest React features
+- **ESLint**: Code linting and formatting
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).

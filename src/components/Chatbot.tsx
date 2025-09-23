@@ -52,7 +52,7 @@ export default function Chatbot() {
 
   return (
     <div 
-      className="flex flex-col h-96 rounded-lg border shadow-lg"
+      className="flex flex-col h-[32rem] rounded-lg border shadow-lg"
       style={chatWindowStyle}
     >
       <ChatHeader />

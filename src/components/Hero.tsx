@@ -23,9 +23,9 @@ export default function Hero() {
   };
   
   return (
-    <section id="home" className="min-h-screen flex justify-center" style={sectionStyle}>
-      <div className="container mx-auto px-6 pt-32 pb-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
+    <section id="home" className="min-h-screen flex items-center" style={sectionStyle}>
+      <div className="container mx-auto px-6 py-16">
+        <div className="grid lg:grid-cols-2 gap-16 items-center w-full">
           {/* Left Column - Text Content */}
           <HeroContent onNavClick={handleNavClick} />
           

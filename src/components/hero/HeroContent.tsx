@@ -13,9 +13,9 @@ export default function HeroContent({ onNavClick, className = '' }: HeroContentP
   const { colors } = useThemeColors();
 
   return (
-    <div className={`text-center lg:text-left ${className}`}>
+    <div className={`text-center lg:text-left flex flex-col justify-center min-h-[32rem] ${className}`}>
       <h1 
-        className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6"
+        className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8"
         style={{ color: colors.text.primary }}
       >
         {`Hi, I'm `}
@@ -23,14 +23,14 @@ export default function HeroContent({ onNavClick, className = '' }: HeroContentP
       </h1>
       
       <p 
-        className="text-xl md:text-2xl mb-6"
+        className="text-xl md:text-2xl mb-8"
         style={{ color: colors.text.secondary }}
       >
         Full Stack Developer & Creative Problem Solver
       </p>
       
       <p 
-        className="text-lg mb-8 max-w-lg mx-auto lg:mx-0"
+        className="text-lg mb-12 max-w-lg mx-auto lg:mx-0"
         style={{ color: colors.text.tertiary }}
       >
         I specialize in <span style={{ color: colors.accent.secondary, fontWeight: '600' }}>solving complex problems</span> through beautiful, functional web applications.

@@ -35,7 +35,7 @@ export default function Container({
   const centerClass = centerContent ? 'text-center' : '';
 
   return (
-    <div className={`container mx-auto px-6 ${getMaxWidthClass()} ${centerClass} ${className}`}>
+    <div className={`w-full mx-auto px-4 sm:px-6 ${getMaxWidthClass()} ${centerClass} ${className}`}>
       {children}
     </div>
   );

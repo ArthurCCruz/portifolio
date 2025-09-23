@@ -23,15 +23,19 @@ export default function Hero() {
   };
   
   return (
-    <section id="home" className="min-h-screen flex items-center" style={sectionStyle}>
-      <div className="container mx-auto px-6 py-16">
-        <div className="grid lg:grid-cols-2 gap-16 items-center w-full">
+    <section id="home" className="min-h-screen flex items-center justify-center overflow-x-hidden" style={sectionStyle}>
+      <div className="container mx-auto px-4 sm:px-6 py-16">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-0 items-center lg:max-w-[1600px] lg:mx-auto lg:justify-between">
           {/* Left Column - Text Content */}
-          <HeroContent onNavClick={handleNavClick} />
+          <div className="lg:flex-1 lg:flex lg:justify-start">
+            <div className="max-w-lg">
+              <HeroContent onNavClick={handleNavClick} />
+            </div>
+          </div>
           
           {/* Right Column - Chatbot */}
-          <div className="flex justify-center lg:justify-end">
-            <div className="w-full max-w-md">
+          <div className="lg:flex-1 lg:flex lg:justify-end">
+            <div className="max-w-sm sm:max-w-md lg:max-w-md">
               <Chatbot />
             </div>
           </div>

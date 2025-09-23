@@ -37,7 +37,7 @@ export default function ChatInput({
       className="p-4 border-t"
       style={{ borderTopColor: colors.border.primary }}
     >
-      <div className="flex gap-2">
+      <div className="flex flex-col sm:flex-row gap-2 w-full">
         <input
           type="text"
           value={value}
@@ -45,13 +45,13 @@ export default function ChatInput({
           onKeyPress={handleKeyPress}
           placeholder={placeholder}
           disabled={isLoading}
-          className="flex-1 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+          className="flex-1 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none w-full sm:w-auto"
           style={inputStyle}
         />
         <button
           onClick={onSend}
           disabled={!value.trim() || isLoading}
-          className="px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50"
+          className="px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50 w-full sm:w-auto sm:min-w-[80px]"
           style={{
             backgroundColor: colors.accent.primary,
             color: colors.text.inverse

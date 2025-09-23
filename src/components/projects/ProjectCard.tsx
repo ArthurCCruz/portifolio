@@ -9,7 +9,7 @@ export interface Project {
   title: string;
   description: string;
   technologies: string[];
-  github: string;
+  github?: string; // Optional GitHub URL
   website?: string; // Optional website URL
   image?: string; // Optional image path
 }
@@ -24,7 +24,7 @@ export default function ProjectCard({ project, className = '' }: ProjectCardProp
   const [imageError, setImageError] = useState(false);
 
   return (
-    <div className={`${className}`}>
+    <div className={`flex flex-col h-full ${className}`}>
       <div className="h-48 bg-gradient-to-br from-blue-400 to-indigo-600 flex items-center justify-center overflow-hidden relative">
         {project.image && !imageError ? (
           <div className="relative w-full h-full">
@@ -47,27 +47,31 @@ export default function ProjectCard({ project, className = '' }: ProjectCardProp
           <span className="text-white text-lg font-medium">Project Image</span>
         )}
       </div>
-      <div className="p-6">
-        <h3 
-          className="text-xl font-bold mb-3"
-          style={{ color: colors.text.primary }}
-        >
-          {project.title}
-        </h3>
-        <p 
-          className="mb-4"
-          style={{ color: colors.text.secondary }}
-        >
-          {project.description}
-        </p>
-        <div className="flex flex-wrap gap-2 mb-6">
-          {project.technologies.map((tech: string, techIndex: number) => (
-            <Badge key={techIndex} variant="blue">
-              {tech}
-            </Badge>
-          ))}
+      <div className="p-6 flex flex-col flex-grow">
+        <div className="flex-grow">
+          <h3 
+            className="text-xl font-bold mb-3"
+            style={{ color: colors.text.primary }}
+          >
+            {project.title}
+          </h3>
+          <p 
+            className="mb-4"
+            style={{ color: colors.text.secondary }}
+          >
+            {project.description}
+          </p>
+          <div className="flex flex-wrap gap-2 mb-6">
+            {project.technologies.map((tech: string, techIndex: number) => (
+              <Badge key={techIndex} variant="blue">
+                {tech}
+              </Badge>
+            ))}
+          </div>
         </div>
-        <ProjectLinks github={project.github} live={project.website} />
+        <div className="mt-auto">
+          <ProjectLinks github={project.github} website={project.website} />
+        </div>
       </div>
     </div>
   );

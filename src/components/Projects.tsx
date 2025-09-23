@@ -10,15 +10,14 @@ export default function Projects() {
       title: "Portfolio Website",
       description: "This very portfolio website, showcasing my skills and projects. Built with Next.js, TypeScript, and Tailwind CSS with a modern design and interactive chatbot.",
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
-      github: "https://github.com/ArthurCCruz/portfolio",
-      website: "https://arthurccruz.dev",
+      github: "https://github.com/ArthurCCruz/portifolio",
       image: "/images/projects/portifolio.png"
     },
     {
       title: "Career Chatbot",
       description: "Firebase function that integrates with OpenAI's API to answer questions about my professional career.",
       technologies: ["Firebase", "OpenAI", "TypeScript"],
-      github: "https://github.com/ArthurCCruz/career-chatbot",
+      github: "https://github.com/ArthurCCruz/about-me",
       image: "/images/projects/career-chatbot.png"
     },
     {
@@ -35,7 +34,6 @@ export default function Projects() {
       title: "Prisma Agro - Rural Insurance Platform",
       description: "Technical Lead at PrismaAgro Corretora. Built scalable full-stack applications reducing quotation time from hours to real-time. Architected multi-tenant systems with AWS cloud infrastructure and integrations with major insurance companies, allowing the management of the entire insurance lifecycle.",
       technologies: ["TypeScript", "Node.js", "React", "AWS", "GraphQL", "MongoDB"],
-      github: "https://github.com/ArthurCCruz/prisma-agro",
       website: "https://prismaagro.com.br",
       image: "/images/projects/prisma-agro.jpeg"
     },
@@ -43,15 +41,14 @@ export default function Projects() {
       title: "Odoo - ERP Solutions",
       description: "Software Engineer at Odoo delivering tailored ERP solutions in supply chain and stock management. Translated customer requirements into accurate estimations and extended core functionalities through hands-on development across diverse industries.",
       technologies: ["Python", "Odoo", "PostgreSQL", "JavaScript", "CSS", "HTML"],
-      github: "https://github.com/ArthurCCruz/odoo-solutions",
+      website: "https://odoo.com",
       image: "/images/projects/odoo-erp.jpeg"
     },
     {
       title: "Raízs - Agricultural ERP Platform",
       description: "Technical Lead and Software Engineer at Raízs, an organic food distributor and e-commerce platform. Directed technical evolution supporting 1,000% sales increase. Implemented Odoo ERP in paper-based operations, developed custom product basket algorithms, and built serverless AWS integrations.",
       technologies: ["Python", "Odoo", "PostgreSQL", "AWS Lambda", "React", "TypeScript"],
-      github: "https://github.com/ArthurCCruz/raizs-platform",
-      website: "https://raizs.com.br",
+      website: "https://www.raizs.com.br",
       image: "/images/projects/raizs.png"
     }
   ];

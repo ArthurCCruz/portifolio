@@ -4,32 +4,36 @@ import { GithubIcon, ExternalLinkIcon } from '@/components/icons';
 import IconLink from './IconLink';
 
 interface ProjectLinksProps {
-  github: string;
-  live?: string;
+  github?: string;
+  website?: string;
   className?: string;
 }
 
 export default function ProjectLinks({ 
   github, 
-  live, 
+  website, 
   className = ''
 }: ProjectLinksProps) {
   return (
     <div className={`flex gap-4 ${className}`}>
-      <IconLink
+      {github && (
+        <IconLink
         href={github}
         icon={GithubIcon}
         iconSize={20}
+        target="_blank"
       >
-        GitHub
-      </IconLink>
-      {live && (
+          GitHub
+        </IconLink>
+      )}
+      {website && (
         <IconLink
-          href={live}
+          href={website}
           icon={ExternalLinkIcon}
           iconSize={20}
+          target="_blank"
         >
-          Live Demo
+          Website
         </IconLink>
       )}
     </div>

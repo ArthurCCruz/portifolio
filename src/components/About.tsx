@@ -8,17 +8,17 @@ export default function About() {
   
   return (
     <SectionWrapper id="about" backgroundColor="primary">
-      <Container maxWidth="4xl">
+      <Container maxWidth="6xl">
         <SectionTitle>
           About Me
         </SectionTitle>
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
+        <div className="grid lg:grid-cols-3 gap-16 items-center">
+          <div className="lg:col-span-1">
             <div className="w-64 h-64 mx-auto bg-gradient-to-br from-blue-400 to-indigo-600 rounded-full flex items-center justify-center text-white text-6xl font-bold">
               A
             </div>
           </div>
-          <div>
+          <div className="lg:col-span-2">
             <p 
               className="text-lg mb-6"
               style={{ color: colors.text.secondary }}

@@ -2,28 +2,15 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { useStreamingChat } from '@/hooks/useStreamingChat';
 import { ChatHeader, ChatMessage, TypingIndicator, ChatInput } from './chatbot';
 
-interface Message {
-  id: string;
-  text: string;
-  isUser: boolean;
-  timestamp: Date;
-}
-
-interface ChatResponse {
-  answer: string;
-  success: boolean;
-  messageId: string;
-  error?: string;
-}
 
 export default function Chatbot() {
   const { colors } = useThemeColors();
-  const [messages, setMessages] = useState<Message[]>([]);
+  const { messages, isLoading, sendMessage, addMessage } = useStreamingChat();
   const [isInitialized, setIsInitialized] = useState(false);
   const [inputValue, setInputValue] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
 
@@ -36,68 +23,26 @@ export default function Chatbot() {
   useEffect(() => {
     // Initialize welcome message only on client side
     if (!isInitialized) {
-      setMessages([
-        {
-          id: 'welcome-1',
-          text: "Hi! I'm Arthur's AI assistant. Ask me anything about his experience, skills, or projects!",
-          isUser: false,
-          timestamp: new Date()
-        }
-      ]);
+      addMessage({
+        id: 'welcome-1',
+        text: "Hi! I'm Arthur's AI assistant. Ask me anything about his experience, skills, or projects!",
+        isUser: false,
+        timestamp: new Date()
+      });
       setIsInitialized(true);
     }
-  }, [isInitialized]);
+  }, [isInitialized, addMessage]);
 
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
 
-  const sendMessage = async () => {
-    if (!inputValue.trim() || isLoading) return;
-
-    const messageId = `user-${messages.length + 1}`;
-    const userMessage: Message = {
-      id: messageId,
-      text: inputValue.trim(),
-      isUser: true,
-      timestamp: new Date()
-    };
-
-    setMessages(prev => [...prev, userMessage]);
+  const handleSendMessage = async () => {
+    if (!inputValue.trim()) return;
+    
+    const question = inputValue.trim();
     setInputValue('');
-    setIsLoading(true);
-
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ question: inputValue.trim() }),
-      });
-
-      const data: ChatResponse = await response.json();
-
-      const botMessage: Message = {
-        id: data.messageId || `bot-${messages.length + 1}`,
-        text: data.success ? data.answer : (data.error || 'Sorry, I encountered an error. Please try again.'),
-        isUser: false,
-        timestamp: new Date()
-      };
-
-      setMessages(prev => [...prev, botMessage]);
-    } catch (error) {
-      console.error('Chat error:', error);
-      const errorMessage: Message = {
-        id: `error-${messages.length + 1}`,
-        text: "Sorry, I'm having trouble connecting. Please try again later.",
-        isUser: false,
-        timestamp: new Date()
-      };
-      setMessages(prev => [...prev, errorMessage]);
-    } finally {
-      setIsLoading(false);
-    }
+    await sendMessage(question);
   };
 
   const chatWindowStyle = {
@@ -126,7 +71,7 @@ export default function Chatbot() {
       <ChatInput
         value={inputValue}
         onChange={setInputValue}
-        onSend={sendMessage}
+        onSend={handleSendMessage}
         isLoading={isLoading}
       />
     </div>

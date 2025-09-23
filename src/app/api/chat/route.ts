@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import axios from 'axios';
 
 export async function POST(request: NextRequest) {
   try {
@@ -13,23 +14,62 @@ export async function POST(request: NextRequest) {
 
     const askQuestionUrl = process.env.ASK_QUESTION_URL;
     
-    const response = await fetch(askQuestionUrl!, {
-      method: 'POST',
+    if (!askQuestionUrl) {
+      return NextResponse.json(
+        { 
+          answer: 'Chat service not configured',
+          success: false,
+          messageId: Date.now().toString(),
+          error: 'Service configuration error'
+        },
+        { status: 500 }
+      );
+    }
+    
+    const response = await axios.post(askQuestionUrl, {
+      question: body.question
+    }, {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ question: body.question }),
+      responseType: 'stream'
     });
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
+    // Create a readable stream that proxies the external API's SSE stream
+    const stream = new ReadableStream({
+      start(controller) {
+        const decoder = new TextDecoder();
+        const textEncoder = new TextEncoder();
+        
+        response.data.on('data', (chunk: Buffer) => {
+          // Forward the raw SSE data directly to the client
+          const chunkStr = decoder.decode(chunk, { stream: true });
+          
+          // Forward the chunk as-is to the client
+          const chunkBytes = textEncoder.encode(chunkStr);
+          controller.enqueue(chunkBytes);
+        });
+        
+        response.data.on('end', () => {
+          controller.close();
+        });
+        
+        response.data.on('error', (error: Error) => {
+          controller.error(error);
+        });
+      }
+    });
 
-    const data = await response.json();
-    
-    return NextResponse.json(data);
-  } catch (error) {
-    console.error('Chat API error:', error);
+    return new Response(stream, {
+      headers: {
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-cache',
+        'Connection': 'keep-alive',
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Headers': 'Cache-Control',
+      },
+    });
+  } catch {
     return NextResponse.json(
       { 
         answer: 'Sorry, I\'m having trouble connecting. Please try again later.',

@@ -27,6 +27,13 @@ export default function Projects() {
       github: "https://github.com/ArthurCCruz/mailer-service",
       image: "/images/projects/mailer-service.png"
     },
+    {
+      title: "RabbitMQ Study",
+      description: "Nothing too fancy, just me playing with RabbitMQ and some other technologies.",
+      technologies: ["RabbitMQ", "Node.js", "TypeScript", "Docker"],
+      github: "https://github.com/ArthurCCruz/rabbitmq-study",
+      image: "/images/projects/rabbitmq-study.png"
+    }
   ];
 
   const professionalProjects: Project[] = [

@@ -7,6 +7,14 @@ export default function Projects() {
   
   const personalProjects: Project[] = [
     {
+      title: "Inventory Management System",
+      description: "Inventory management system covering purchase and sales of products, with inventory tracking and reporting.",
+      technologies: ["React", "Django", "PostgreSQL", "Docker"],
+      website: "https://inventory-management-system-xmrs.onrender.com",
+      github: "https://github.com/ArthurCCruz/inventory-management-system",
+      image: "/images/projects/inventory-management-system.png"
+    },
+    {
       title: "Portfolio Website",
       description: "This very portfolio website, showcasing my skills and projects. Built with Next.js, TypeScript, and Tailwind CSS with a modern design and interactive chatbot.",
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
